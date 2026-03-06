@@ -1,0 +1,38 @@
+/* Fuente divertida */
+
+.card-title{
+  font-family: 'Bangers', cursive;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* texto de tarjetas */
+
+.card-text{
+  font-size: 16px;
+}
+
+/* tarjetas */
+
+.card{
+  border-radius: 15px;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card:hover{
+  transform: scale(1.05);
+}
+
+/* buscador grande */
+
+.buscador-input{
+  height: 50px;
+  font-size: 18px;
+}
+
+.boton-buscar{
+  height: 50px;
+  font-size: 18px;
+  font-weight: bold;
+}

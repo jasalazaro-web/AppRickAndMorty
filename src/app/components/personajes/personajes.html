@@ -1,0 +1,39 @@
+<div class="row mb-4 justify-content-center buscador-container">
+
+  <div class="col-md-6">
+
+    <input
+      type="text"
+      class="form-control buscador-input"
+      placeholder="🔎 Buscar personaje..."
+      [(ngModel)]="nombreBusqueda">
+
+  </div>
+
+  <div class="col-md-3">
+
+    <select
+      class="form-control buscador-input"
+      [(ngModel)]="estadoFiltro">
+
+      <option value="">Todos</option>
+      <option value="alive">Alive</option>
+      <option value="dead">Dead</option>
+
+    </select>
+
+  </div>
+
+  <div class="col-md-2">
+
+    <button
+      class="btn btn-success w-100 boton-buscar"
+      (click)="buscar()">
+
+      Buscar
+
+    </button>
+
+  </div>
+
+</div>

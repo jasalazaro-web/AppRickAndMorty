@@ -1,0 +1,58 @@
+<div class="main-container">
+  <h1>Rick & Morty: Personajes</h1>
+
+  <div class="search-box">
+    <div class="input-wrapper">
+      <input 
+        type="text" 
+        [(ngModel)]="filtroNombre" 
+        (input)="buscar()" 
+        placeholder="Busca un personaje (ej. Rick)..."
+      >
+    </div>
+    
+    <select [(ngModel)]="filtroEstado" (change)="buscar()">
+      <option value="">Cualquier estado</option>
+      <option value="alive">Vivo 🟢</option>
+      <option value="dead">Muerto 🔴</option>
+      <option value="unknown">Desconocido ⚪</option>
+    </select>
+  </div>
+
+  <div *ngIf="cargando" class="loading-container">
+    <div class="spinner"></div>
+    <p>Buscando en el multiverso...</p>
+  </div>
+
+  <div class="grid" *ngIf="!cargando && personajes.length > 0">
+    <div class="card" *ngFor="let p of personajes">
+      <div class="card-image">
+        <img [src]="p.image" [alt]="p.name">
+        <span class="species-badge">{{ p.species }}</span>
+      </div>
+
+      <div class="info">
+        <h3>{{ p.name }}</h3>
+        
+        <div class="status">
+          <span class="status-icon" [ngClass]="{
+            'alive-icon': p.status === 'Alive', 
+            'dead-icon': p.status === 'Dead', 
+            'unknown-icon': p.status === 'unknown'
+          }"></span>
+          <span [class]="p.status.toLowerCase()">{{ p.status }} - {{ p.gender }}</span>
+        </div>
+
+        <div class="location-info">
+          <span class="label">Última ubicación:</span>
+          <p>{{ p.location.name }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando && personajes.length === 0" class="no-results">
+    <p>No se encontraron personajes con esos filtros. 🛸</p>
+    <button (click)="filtroNombre=''; filtroEstado=''; buscar()">Limpiar filtros</button>
+  </div>
+</div>

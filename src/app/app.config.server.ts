@@ -1,12 +1,12 @@
 import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
-import { provideServerRendering, withRoutes } from '@angular/ssr';
-import { appConfig } from './app.config';
-import { serverRoutes } from './app.routes.server';
+import { provideServerRendering } from '@angular/platform-server';
+import { appConfig } from './app.config'; // Traemos la configuración que ya hiciste
 
 const serverConfig: ApplicationConfig = {
   providers: [
-    provideServerRendering(withRoutes(serverRoutes))
+    provideServerRendering() // Esto le dice que es para el servidor
   ]
 };
+
 
 export const config = mergeApplicationConfig(appConfig, serverConfig);
